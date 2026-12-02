@@ -34,7 +34,7 @@ services:
       - key: APP_JWT_SECRET
         generateValue: true
       - key: APP_CRYPTO_KEY
-        value: ozCryptoKey16ch
+        value: ozCryptoKey16chr
       - key: APP_CRYPTO_IV
         value: ozCryptoIv16chr!
       - key: DDL_AUTO
