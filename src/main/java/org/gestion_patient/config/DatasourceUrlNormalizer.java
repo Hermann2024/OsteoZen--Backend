@@ -11,73 +11,77 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Convertit une URL Render/Neon (postgres://...) en JDBC Spring (jdbc:postgresql://...).
+ * Convertit une URL Render/Neon (postgres://user:pass@host/db) en JDBC
+ * jdbc:postgresql://host/db (credentials séparés — requis par le driver PG).
  */
 public class DatasourceUrlNormalizer implements EnvironmentPostProcessor {
 
     @Override
     public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
         String raw = firstNonBlank(
+                environment.getProperty("SPRING_DATASOURCE_URL"),
                 environment.getProperty("DB_URL"),
                 environment.getProperty("DATABASE_URL"),
                 environment.getProperty("spring.datasource.url")
         );
-        if (raw == null || raw.startsWith("jdbc:")) {
-            return;
-        }
-        if (!raw.startsWith("postgres://") && !raw.startsWith("postgresql://")) {
+        if (raw == null || raw.isBlank()) {
             return;
         }
 
         try {
-            String withoutScheme = raw.replaceFirst("^postgres(?:ql)?://", "");
-            String user = null;
-            String password = null;
-            String hostPortDb = withoutScheme;
+            String working = raw.trim();
+            String user = environment.getProperty("DB_USERNAME");
+            String password = environment.getProperty("DB_PASSWORD");
 
-            int at = withoutScheme.lastIndexOf('@');
-            if (at >= 0) {
-                String userInfo = withoutScheme.substring(0, at);
-                hostPortDb = withoutScheme.substring(at + 1);
-                int colon = userInfo.indexOf(':');
-                if (colon >= 0) {
-                    user = decode(userInfo.substring(0, colon));
-                    password = decode(userInfo.substring(colon + 1));
-                } else {
-                    user = decode(userInfo);
+            if (working.startsWith("postgres://") || working.startsWith("postgresql://")) {
+                working = working.replaceFirst("^postgres(?:ql)?://", "");
+                int at = working.lastIndexOf('@');
+                if (at >= 0) {
+                    String userInfo = working.substring(0, at);
+                    working = working.substring(at + 1);
+                    int colon = userInfo.indexOf(':');
+                    if (user == null || user.isBlank()) {
+                        user = colon >= 0 ? decode(userInfo.substring(0, colon)) : decode(userInfo);
+                    }
+                    if ((password == null || password.isBlank()) && colon >= 0) {
+                        password = decode(userInfo.substring(colon + 1));
+                    }
+                }
+                working = "jdbc:postgresql://" + working;
+            } else if (working.startsWith("jdbc:postgresql://") && working.contains("@")) {
+                String rest = working.substring("jdbc:postgresql://".length());
+                int at = rest.lastIndexOf('@');
+                if (at >= 0) {
+                    String userInfo = rest.substring(0, at);
+                    String hostPart = rest.substring(at + 1);
+                    int colon = userInfo.indexOf(':');
+                    if (user == null || user.isBlank()) {
+                        user = colon >= 0 ? decode(userInfo.substring(0, colon)) : decode(userInfo);
+                    }
+                    if ((password == null || password.isBlank()) && colon >= 0) {
+                        password = decode(userInfo.substring(colon + 1));
+                    }
+                    working = "jdbc:postgresql://" + hostPart;
                 }
             }
 
-            String query = "sslmode=require";
-            int q = hostPortDb.indexOf('?');
-            if (q >= 0) {
-                String existing = hostPortDb.substring(q + 1);
-                hostPortDb = hostPortDb.substring(0, q);
-                query = existing.contains("sslmode=") ? existing : existing + "&sslmode=require";
+            if (!working.startsWith("jdbc:")) {
+                return;
             }
 
-            String host = hostPortDb;
-            String path = "/";
-            int slash = hostPortDb.indexOf('/');
-            if (slash >= 0) {
-                host = hostPortDb.substring(0, slash);
-                path = hostPortDb.substring(slash);
+            if (!working.contains("sslmode=")) {
+                working = working.contains("?") ? working + "&sslmode=require" : working + "?sslmode=require";
             }
-
-            if (!host.contains(":")) {
-                host = host + ":5432";
-            }
-
-            String jdbc = "jdbc:postgresql://" + host + path + "?" + query;
 
             Map<String, Object> props = new HashMap<>();
-            props.put("spring.datasource.url", jdbc);
-            props.put("DB_URL", jdbc);
-            if (user != null) {
+            props.put("spring.datasource.url", working);
+            props.put("DB_URL", working);
+            props.put("SPRING_DATASOURCE_URL", working);
+            if (user != null && !user.isBlank()) {
                 props.put("spring.datasource.username", user);
                 props.put("DB_USERNAME", user);
             }
-            if (password != null) {
+            if (password != null && !password.isBlank()) {
                 props.put("spring.datasource.password", password);
                 props.put("DB_PASSWORD", password);
             }
