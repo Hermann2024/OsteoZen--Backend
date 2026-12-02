@@ -273,7 +273,7 @@ const ConsultationDetail = ({
             </select>
             <button
               type="button"
-              className="btn btn-oz-ghost btn-sm"
+              className="btn btn-oz-secondary btn-sm"
               onClick={insertTemplate}
               disabled={!templatePick}
             >
@@ -281,7 +281,7 @@ const ConsultationDetail = ({
             </button>
             <button
               type="button"
-              className="btn btn-oz-ghost btn-sm"
+              className="btn btn-oz-secondary btn-sm"
               onClick={saveAsTemplate}
               disabled={savingTemplate}
             >

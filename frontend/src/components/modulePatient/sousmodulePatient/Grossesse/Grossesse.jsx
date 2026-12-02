@@ -4,6 +4,7 @@ import { useStorage } from "../../../StorageContext";
 import GrossesseNew from "./GrossesseNew";
 import GrossesseDetail from "./GrossesseDetail";
 import { API_BASE } from "../../../../api/client";
+import BackNav from "../../../ui/BackNav";
 
 const Grossesse = ({ idPatient }) => {
   const token = localStorage.getItem("token");
@@ -57,8 +58,13 @@ const Grossesse = ({ idPatient }) => {
   return (
     <div className="pm">
       <div className="pm__header">
-        <h1>Grossesse</h1>
-        <p>Suivi des grossesses et fiches associées</p>
+        <div className="pm__header-copy">
+          <h1>Grossesse</h1>
+          <p>Suivi des grossesses et fiches associées</p>
+        </div>
+        {(displayGrossesseDetail || displayGrossesseNew) && (
+          <BackNav onClick={resetDisplay} label="Retour à l'historique" />
+        )}
       </div>
 
       <div className="pm__layout">

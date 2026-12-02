@@ -4,6 +4,7 @@ import { useStorage } from "../../../StorageContext";
 import ConsultationDetail from "./ConsultationDetail";
 import "./Consultation.css";
 import { API_BASE } from "../../../../api/client";
+import BackNav from "../../../ui/BackNav";
 
 const Consultation = ({ idPatient }) => {
   const [rendezVousList, setRendezVousList] = useState([]);
@@ -47,8 +48,13 @@ const Consultation = ({ idPatient }) => {
   return (
     <div className="pm consultation-page">
       <div className="pm__header">
-        <h1>Consultations</h1>
-        <p>Historique des rendez-vous et schéma corporel</p>
+        <div className="pm__header-copy">
+          <h1>Consultations</h1>
+          <p>Historique des rendez-vous et schéma corporel</p>
+        </div>
+        {displayRendezVousDetail && (
+          <BackNav onClick={resetDisplay} label="Retour à l'historique" />
+        )}
       </div>
 
       <div className="pm__layout">

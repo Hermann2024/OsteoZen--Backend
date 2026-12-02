@@ -5,6 +5,7 @@ import PostAccouchementForm from "./postAccouchement/PostAccouchementForm";
 import AccouchementDetail from "./AccouchementDetail";
 import AccouchementNew from "./AccouchementNew";
 import { API_BASE } from "../../../../api/client";
+import BackNav from "../../../ui/BackNav";
 import "./Accouchement.css";
 
 const Accouchement = ({ idPatient }) => {
@@ -78,8 +79,15 @@ const Accouchement = ({ idPatient }) => {
   return (
     <div className="pm acc-page">
       <div className="pm__header">
-        <h1>Accouchement</h1>
-        <p>Fiches d&apos;accouchement et suivi post-partum</p>
+        <div className="pm__header-copy">
+          <h1>Accouchement</h1>
+          <p>Fiches d&apos;accouchement et suivi post-partum</p>
+        </div>
+        {(displayAccouchementDetail ||
+          displayAccouchementNew ||
+          displayPostPartum) && (
+          <BackNav onClick={resetDisplay} label="Retour à l'historique" />
+        )}
       </div>
 
       <div className="pm__layout">

@@ -21,13 +21,26 @@
   animation: oz-fade-in 0.35s ease both;
 }
 
+.patient-sidebar__top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.35rem 0.35rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  margin-bottom: 0.65rem;
+}
+
+.patient-sidebar__top .oz-back {
+  align-self: flex-start;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.82rem;
+}
+
 .patient-sidebar__name {
   font-family: var(--oz-font-display);
   font-weight: 700;
   font-size: 1.1rem;
-  padding: 1rem 0.65rem 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  margin-bottom: 0.65rem;
+  padding: 0 0.3rem;
   letter-spacing: -0.02em;
 }
 
@@ -71,7 +84,7 @@
 
 .patient-content {
   background: var(--oz-surface);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   padding: 1.55rem 1.7rem 1.85rem;
   border-radius: var(--oz-radius);
   box-shadow: var(--oz-shadow);
@@ -79,6 +92,11 @@
   max-width: 1040px;
   min-height: 460px;
   animation: oz-fade-up 0.35s ease both;
+  transition: border-color 0.2s ease;
+}
+
+.patient-content:hover {
+  border-color: rgba(31, 138, 126, 0.18);
 }
 
 @media (max-width: 900px) {

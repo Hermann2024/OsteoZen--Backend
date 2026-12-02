@@ -6,6 +6,7 @@ import NavBar from "../header/NavBar";
 import "../../style/ListPatient.css";
 import { API_BASE } from "../../api/client";
 import { getUserId } from "../../utils/auth";
+import BackNav from "../ui/BackNav";
 
 const ListPatient = () => {
   const [userId, setUserId] = useState(null);
@@ -116,9 +117,12 @@ const ListPatient = () => {
             <h1>Patients</h1>
             <p>Recherchez et ouvrez une fiche patient</p>
           </div>
-          <button onClick={CreateNewPatient} className="btn btn-oz-primary">
-            Nouveau patient
-          </button>
+          <div className="oz-panel__actions">
+            <BackNav to="/dashboard" />
+            <button onClick={CreateNewPatient} className="btn btn-oz-primary">
+              Nouveau patient
+            </button>
+          </div>
         </div>
 
         <div className="list-patient-search">

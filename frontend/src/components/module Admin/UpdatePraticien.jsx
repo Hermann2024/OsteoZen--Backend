@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import NavBar from "../header/NavBar";
 import { API_BASE } from "../../api/client";
 import Swal from "sweetalert2";
+import BackNav from "../ui/BackNav";
 
 function UpdatePraticien() {
   const token = localStorage.getItem("token");
@@ -59,9 +60,7 @@ function UpdatePraticien() {
             <h1 className="oz-page__title">Modifier le praticien</h1>
             <p className="oz-page__sub">Mettre à jour les informations du compte</p>
           </div>
-          <Link to="/Admin" className="btn btn-oz-ghost btn-sm">
-            Retour
-          </Link>
+          <BackNav to="/Admin" />
         </div>
 
         <form onSubmit={handleUpdate} className="oz-form">
@@ -164,9 +163,7 @@ function UpdatePraticien() {
             <button type="submit" className="btn btn-oz-primary">
               Enregistrer
             </button>
-            <Link to="/Admin" className="btn btn-oz-ghost">
-              Annuler
-            </Link>
+            <BackNav to="/Admin" label="Annuler" size="md" />
           </div>
         </form>
       </div>

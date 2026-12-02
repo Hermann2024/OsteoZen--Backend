@@ -5,9 +5,18 @@
 }
 
 .pm__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
   margin-bottom: 1.25rem;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--oz-border);
+}
+
+.pm__header-copy {
+  min-width: 0;
 }
 
 .pm__header h1 {

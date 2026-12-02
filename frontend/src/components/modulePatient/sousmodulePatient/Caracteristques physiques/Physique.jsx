@@ -3,6 +3,7 @@ import axios from "axios";
 import { useStorage } from "../../../StorageContext";
 import PhysiqueDetail from "./PhysiqueDetail";
 import { API_BASE } from "../../../../api/client";
+import BackNav from "../../../ui/BackNav";
 
 const Physique = ({ idPatient }) => {
   const [physiques, setPhysiques] = useState([]);
@@ -45,8 +46,13 @@ const Physique = ({ idPatient }) => {
   return (
     <div className="pm">
       <div className="pm__header">
-        <h1>Caractéristiques physiques</h1>
-        <p>Mesures et suivi morphologique du patient</p>
+        <div className="pm__header-copy">
+          <h1>Caractéristiques physiques</h1>
+          <p>Mesures et suivi morphologique du patient</p>
+        </div>
+        {displayCaracteristiquesPhysiquesDetail && (
+          <BackNav onClick={resetDisplay} label="Retour à l'historique" />
+        )}
       </div>
 
       <div className="pm__layout">

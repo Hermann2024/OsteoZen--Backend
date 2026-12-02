@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import NavBar from "../header/NavBar";
 import api from "../../api/client";
 import { getUserRole } from "../../utils/auth";
+import BackNav from "../ui/BackNav";
 import "./Agenda.css";
 
 const toIso = (d) => d.toISOString().slice(0, 10);
@@ -76,10 +77,11 @@ const Agenda = () => {
             </p>
           </div>
           <div className="agenda-page__filters">
-            <button type="button" className="btn btn-oz-ghost btn-sm" onClick={setThisWeek}>
+            <BackNav to="/dashboard" />
+            <button type="button" className="btn btn-oz-secondary btn-sm" onClick={setThisWeek}>
               Cette semaine
             </button>
-            <button type="button" className="btn btn-oz-ghost btn-sm" onClick={setThisMonth}>
+            <button type="button" className="btn btn-oz-secondary btn-sm" onClick={setThisMonth}>
               Ce mois
             </button>
             <label className="agenda-page__date">

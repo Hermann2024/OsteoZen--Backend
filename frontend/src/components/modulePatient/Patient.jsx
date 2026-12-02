@@ -13,6 +13,7 @@ import PatientUpdateForm from "./sousmodulePatient/PatientUpdateForm";
 import Physique from "./sousmodulePatient/Caracteristques physiques/Physique";
 import api from "../../api/client";
 import { clearSession, getUserId, getUserRole } from "../../utils/auth";
+import BackNav from "../ui/BackNav";
 
 const Patient = () => {
   const { id } = useParams();
@@ -115,8 +116,11 @@ const Patient = () => {
       <NavBar role={role} />
 
       <aside className="lateral">
-        <div className="patient-sidebar__name">
-          {patient.prenomPatient} {patient.nomPatient}
+        <div className="patient-sidebar__top">
+          <BackNav to="/List" label="Liste patients" variant="ghost" />
+          <div className="patient-sidebar__name">
+            {patient.prenomPatient} {patient.nomPatient}
+          </div>
         </div>
         <nav className="patient-sidebar__nav">
           <button
@@ -181,6 +185,9 @@ const Patient = () => {
 
       <div className="patient-content-wrapper">
         <div className="patient-content">
+          <div className="oz-page-toolbar">
+            <BackNav to="/List" label="Retour à la liste" />
+          </div>
           {displayProfil && <PatientUpdateForm idPatient={patient.idPatient} />}
           {displayCaracteristiquesPhysiques && (
             <Physique idPatient={patient.idPatient} />

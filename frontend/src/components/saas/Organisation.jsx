@@ -4,6 +4,7 @@ import NavBar from "../header/NavBar";
 import api from "../../api/client";
 import { getUserRole } from "../../utils/auth";
 import Swal from "sweetalert2";
+import BackNav from "../ui/BackNav";
 import "./SaaS.css";
 
 const statusLabel = (status) => {
@@ -193,6 +194,7 @@ const Organisation = () => {
       <div className="saas-org-panel">
         <header className="billing-hero">
           <div>
+            <BackNav to="/dashboard" />
             <p className="billing-hero__eyebrow">Mon cabinet</p>
             <h1>{org?.nom}</h1>
             <p className="billing-hero__sub">

@@ -6,6 +6,7 @@ import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 import { API_BASE } from "../../api/client";
 import "../../style/ListPatient.css";
+import BackNav from "../ui/BackNav";
 
 function ListPraticien() {
   const token = localStorage.getItem("token");
@@ -102,9 +103,12 @@ function ListPraticien() {
             <h1>Praticiens</h1>
             <p>Gérez les comptes de votre cabinet</p>
           </div>
-          <Link to="/create" className="btn btn-oz-primary">
-            Ajouter un praticien
-          </Link>
+          <div className="oz-panel__actions">
+            <BackNav to="/dashboard" />
+            <Link to="/create" className="btn btn-oz-primary">
+              Ajouter un praticien
+            </Link>
+          </div>
         </div>
         <div className="table-responsive">
           <table className="table table-oz table-hover">

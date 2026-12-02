@@ -151,7 +151,7 @@ const PatientUpdateForm = ({ idPatient }) => {
         </div>
         <button
           type="button"
-          className="btn btn-oz-ghost btn-sm"
+          className="btn btn-oz-secondary btn-sm"
           data-bs-toggle="modal"
           data-bs-target={`#Modal-${idModalDoc}`}
         >

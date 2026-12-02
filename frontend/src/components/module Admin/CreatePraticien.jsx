@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import NavBar from "../header/NavBar";
 import Swal from "sweetalert2";
 import axios from "axios";
 import { API_BASE } from "../../api/client";
 import ChoiceGroup from "../ui/ChoiceGroup";
+import BackNav from "../ui/BackNav";
 
 function CreatePraticien() {
   const token = localStorage.getItem("token");
@@ -63,9 +64,7 @@ function CreatePraticien() {
             <h1 className="oz-page__title">Nouveau praticien</h1>
             <p className="oz-page__sub">Créer un compte utilisateur</p>
           </div>
-          <Link to="/Admin" className="btn btn-oz-ghost btn-sm">
-            Retour
-          </Link>
+          <BackNav to="/Admin" />
         </div>
 
         <form onSubmit={handleSubmit} className="oz-form">
@@ -209,9 +208,7 @@ function CreatePraticien() {
             <button type="submit" className="btn btn-oz-primary">
               Créer
             </button>
-            <Link to="/Admin" className="btn btn-oz-ghost">
-              Annuler
-            </Link>
+            <BackNav to="/Admin" label="Annuler" size="md" />
           </div>
         </form>
       </div>

@@ -1,5 +1,6 @@
 import React from "react";
 import NavBar from "../header/NavBar";
+import BackNav from "../ui/BackNav";
 
 const Contact = () => {
   return (
@@ -13,6 +14,7 @@ const Contact = () => {
               Une question sur votre compte ou votre cabinet&nbsp;?
             </p>
           </div>
+          <BackNav to="/dashboard" />
         </div>
 
         <div className="contact-card">

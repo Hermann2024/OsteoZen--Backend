@@ -12,7 +12,12 @@
   border-radius: var(--oz-radius);
   box-shadow: var(--oz-shadow);
   padding: 1.55rem 1.7rem;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s ease;
+}
+
+.list-patient-panel:hover {
+  border-color: rgba(31, 138, 126, 0.18);
 }
 
 .list-patient-panel__header {

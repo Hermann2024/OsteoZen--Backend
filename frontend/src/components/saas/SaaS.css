@@ -401,6 +401,10 @@ p.saas-hero__brand {
   border-bottom: 1px solid var(--oz-border);
 }
 
+.billing-hero .oz-back {
+  margin-bottom: 0.75rem;
+}
+
 .billing-hero__eyebrow {
   margin: 0 0 0.35rem;
   font-family: var(--oz-font-display);

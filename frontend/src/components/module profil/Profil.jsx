@@ -6,6 +6,7 @@ import ChangePassword from "./ChangePassword";
 import { API_BASE } from "../../api/client";
 import { getUserId, getUserRole } from "../../utils/auth";
 import Swal from "sweetalert2";
+import BackNav from "../ui/BackNav";
 
 const Profil = () => {
   const [userId, setUserId] = useState(null);
@@ -99,6 +100,7 @@ const Profil = () => {
             <h1 className="oz-page__title">Profil</h1>
             <p className="oz-page__sub">Vos informations professionnelles</p>
           </div>
+          <BackNav to="/dashboard" />
         </div>
 
         <form onSubmit={handleSubmit} className="oz-form">
@@ -229,7 +231,7 @@ const Profil = () => {
               type="button"
               data-bs-toggle="modal"
               data-bs-target={`#Modal-${userId}`}
-              className="btn btn-oz-ghost"
+              className="btn btn-oz-secondary"
             >
               Modifier le mot de passe
             </button>

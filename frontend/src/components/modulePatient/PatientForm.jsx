@@ -8,6 +8,7 @@ import { API_BASE } from "../../api/client";
 import { getUserId, getUserRole } from "../../utils/auth";
 import DatePicker from "../ui/DatePicker";
 import ChoiceGroup from "../ui/ChoiceGroup";
+import BackNav from "../ui/BackNav";
 
 const PatientForm = () => {
   // États pour gérer les données du formulaire
@@ -137,14 +138,17 @@ const PatientForm = () => {
             <h1 className="oz-page__title">Nouveau patient</h1>
             <p className="oz-page__sub">Créer une fiche patient</p>
           </div>
-          <button
-            type="button"
-            className="btn btn-oz-ghost btn-sm"
-            data-bs-toggle="modal"
-            data-bs-target={`#Modal-${idModalDocAdd}`}
-          >
-            + Médecin traitant
-          </button>
+          <div className="oz-panel__actions">
+            <BackNav to="/List" />
+            <button
+              type="button"
+              className="btn btn-oz-secondary btn-sm"
+              data-bs-toggle="modal"
+              data-bs-target={`#Modal-${idModalDocAdd}`}
+            >
+              + Médecin traitant
+            </button>
+          </div>
         </div>
         <ModalMedecinForm
           idModalDoc={idModalDocAdd}
