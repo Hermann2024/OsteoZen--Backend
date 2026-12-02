@@ -52,6 +52,10 @@ public class Patient {
     @JoinColumn(name = "id_praticien", nullable = false)
     private AppUser appUser;
 
+    @ManyToOne
+    @JoinColumn(name = "id_organisation")
+    private Organisation organisation;
+
 
 
     @ManyToMany

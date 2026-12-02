@@ -1,0 +1,110 @@
+.patient-page {
+  min-height: 100vh;
+  padding-top: var(--oz-nav-h);
+}
+
+.lateral {
+  position: fixed;
+  top: var(--oz-nav-h);
+  left: 0;
+  width: 248px;
+  height: calc(100vh - var(--oz-nav-h));
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 20;
+  background:
+    linear-gradient(175deg, rgba(20, 104, 95, 0.96), rgba(14, 31, 30, 0.98)),
+    #0e1f1e;
+  box-shadow: 10px 0 32px rgba(14, 31, 30, 0.2);
+  padding: 0.75rem 0.85rem 1.5rem;
+  color: #f4fffe;
+  animation: oz-fade-in 0.35s ease both;
+}
+
+.patient-sidebar__name {
+  font-family: var(--oz-font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem 0.65rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  margin-bottom: 0.65rem;
+  letter-spacing: -0.02em;
+}
+
+.patient-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.patient-sidebar__item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 0.75rem 0.7rem;
+  border-radius: var(--oz-radius-sm);
+  cursor: pointer;
+  font-weight: 500;
+  font-family: var(--oz-font-body);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.patient-sidebar__item:hover,
+.patient-sidebar__item.is-active {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.patient-sidebar__item.is-active {
+  transform: translateX(3px);
+}
+
+.patient-content-wrapper {
+  margin-left: 248px;
+  padding: 1.25rem 1.5rem 2rem;
+  min-height: calc(100vh - var(--oz-nav-h));
+}
+
+.patient-content {
+  background: var(--oz-surface);
+  backdrop-filter: blur(10px);
+  padding: 1.55rem 1.7rem 1.85rem;
+  border-radius: var(--oz-radius);
+  box-shadow: var(--oz-shadow);
+  border: 1px solid var(--oz-border);
+  max-width: 1040px;
+  min-height: 460px;
+  animation: oz-fade-up 0.35s ease both;
+}
+
+@media (max-width: 900px) {
+  .lateral {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: auto;
+    border-radius: 0 0 var(--oz-radius) var(--oz-radius);
+  }
+
+  .patient-sidebar__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .patient-sidebar__item {
+    width: auto;
+  }
+
+  .patient-content-wrapper {
+    margin-left: 0;
+    padding: 1rem;
+  }
+
+  .patient-content {
+    max-width: none;
+  }
+}

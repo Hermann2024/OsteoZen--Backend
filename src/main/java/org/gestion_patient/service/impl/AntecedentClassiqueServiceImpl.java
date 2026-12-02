@@ -9,21 +9,19 @@ import org.gestion_patient.entityDto.AntecedentClassiqueDto;
 import org.gestion_patient.exception.ResourceNotFoundException;
 import org.gestion_patient.mapper.AntecedentClassiqueMapper;
 import org.gestion_patient.repository.AntecedentClassiqueRepository;
-import org.gestion_patient.repository.PatientRepository;
-import org.gestion_patient.repository.AppUserRepository;
 import org.gestion_patient.service.AntecedentClassiqueService;
+import org.gestion_patient.service.PatientOwnershipService;
 import org.springframework.stereotype.Service;
 
 @Service
 @AllArgsConstructor
 public class AntecedentClassiqueServiceImpl implements AntecedentClassiqueService {
     private AntecedentClassiqueRepository antecedentClassiqueRepository;
-    private PatientRepository patientRepository;
-    private AppUserRepository appUserRepository;
+    private PatientOwnershipService patientOwnershipService;
 
     @Override
     public AntecedentClassiqueDto create(AntecedentClassiqueDto antecedentClassiqueDto, int idPatient) throws Exception {
-        Patient patient = patientRepository.findById(idPatient).orElseThrow(()->new ResourceNotFoundException("Patient doesn't exist"));
+        Patient patient = patientOwnershipService.requireOwnedPatient(idPatient);
         AntecedentClassique antecedentClassque = AntecedentClassiqueMapper.mapToAntecedentAdulteEnfant(antecedentClassiqueDto,patient);
         return AntecedentClassiqueMapper.mapToAntecedentAdulteEnfantDto(antecedentClassiqueRepository.save(antecedentClassque));
     }
@@ -31,6 +29,7 @@ public class AntecedentClassiqueServiceImpl implements AntecedentClassiqueServic
     @Override
     public AntecedentClassiqueDto update(int idToUpdate,  AntecedentClassiqueDto antecedentClassiqueDtoUpdated) throws Exception {
         AntecedentClassique antecedentClassiqueToUpdate = antecedentClassiqueRepository.findById(idToUpdate).orElseThrow(()->new ResourceNotFoundException("AntecedentClassique doesn't exist"));
+        patientOwnershipService.assertOwns(antecedentClassiqueToUpdate.getPatient());
                 antecedentClassiqueToUpdate.setDateUpdate(antecedentClassiqueDtoUpdated.getDateUpdate());
             if (antecedentClassiqueDtoUpdated.getGrossesse() != null) {
                 antecedentClassiqueToUpdate.setGrossesse(antecedentClassiqueDtoUpdated.getGrossesse());
@@ -78,6 +77,7 @@ public class AntecedentClassiqueServiceImpl implements AntecedentClassiqueServic
 
     @Override
     public AntecedentClassiqueDto getByIdPatient(int idPatient) throws Exception {
+        patientOwnershipService.requireOwnedPatient(idPatient);
         AntecedentClassique antecedentClassique = antecedentClassiqueRepository.findByPatientIdPatient(idPatient);
         if (antecedentClassique != null) {
             return AntecedentClassiqueMapper.mapToAntecedentAdulteEnfantDto(antecedentClassique);
@@ -89,6 +89,7 @@ public class AntecedentClassiqueServiceImpl implements AntecedentClassiqueServic
     @Override
     public void deleteAntecedentClassique (int idAntecedent){
         AntecedentClassique antecedentClassiqueToDelete = antecedentClassiqueRepository.findById(idAntecedent).orElseThrow(()->new ResourceNotFoundException("Antecedent Not Found"));
+        patientOwnershipService.assertOwns(antecedentClassiqueToDelete.getPatient());
         antecedentClassiqueRepository.delete(antecedentClassiqueToDelete);
         }
 

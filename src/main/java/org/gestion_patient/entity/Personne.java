@@ -27,9 +27,11 @@ public class Personne {
     @Column(name = "email",nullable=true, length = 150)
     private String email;
 
+    /** HMAC déterministe de l'email (lookup malgré chiffrement GCM). */
+    @Column(name = "email_search", length = 64)
+    private String emailSearch;
+
     @Column(name = "tel", nullable = true, length = 80)
     private String tel;
-
-
 
 }

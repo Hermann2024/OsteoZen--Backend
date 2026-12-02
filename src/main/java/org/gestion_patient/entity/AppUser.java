@@ -21,27 +21,25 @@ public class AppUser {
     @Column(name = "password", nullable = false, length = 80)
     private String password;
 
-    @ManyToOne( optional = false)
+    @ManyToOne(optional = false)
     @JoinColumn(name = "id_role", nullable = false)
     private Role role;
 
-    @ManyToOne( optional = false)
+    @ManyToOne(optional = false)
     @JoinColumn(name = "id_ville", nullable = false)
     private Lieu ville;
 
-    @Column(name="ADELI")
+    @Column(name = "ADELI")
     private String numAdeli;
 
-    @OneToOne( optional = false)
+    @OneToOne(optional = false)
     @JoinColumn(name = "id_identite", nullable = false)
     private Personne identite;
 
-    @Column(name="isActive", nullable = false)
+    @Column(name = "isActive", nullable = false)
     private boolean isActive = true;
 
-
-
-
-
-
+    @ManyToOne
+    @JoinColumn(name = "id_organisation")
+    private Organisation organisation;
 }

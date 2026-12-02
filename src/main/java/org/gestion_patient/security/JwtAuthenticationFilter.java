@@ -6,13 +6,10 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import org.gestion_patient.Data.DataUtil;
-import org.gestion_patient.crypto.Crypto;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationServiceException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.auth0.jwt.JWT;
@@ -23,57 +20,72 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.security.core.AuthenticationException;
 
 public class JwtAuthenticationFilter extends UsernamePasswordAuthenticationFilter {
-    private AuthenticationManager authenticationManager;
+    private final AuthenticationManager authenticationManager;
 
-    public JwtAuthenticationFilter (AuthenticationManager authenticationManager) {
-        this.authenticationManager=authenticationManager;
+    public JwtAuthenticationFilter(AuthenticationManager authenticationManager) {
+        this.authenticationManager = authenticationManager;
+        setFilterProcessesUrl("/login");
     }
 
     @Override
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response) {
-        System.out.println("attemptAuthentification");
-        String email, password;
+        String email;
+        String password;
         try {
             Map<String, String> requestMap = new ObjectMapper().readValue(request.getInputStream(), Map.class);
             email = requestMap.get("email");
             password = requestMap.get("password");
-            System.out.println(email);
-            System.out.println(password);
         } catch (IOException e) {
             throw new AuthenticationServiceException(e.getMessage(), e);
         }
 
-        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(email,password);
+        UsernamePasswordAuthenticationToken authenticationToken =
+                new UsernamePasswordAuthenticationToken(email, password);
         return authenticationManager.authenticate(authenticationToken);
     }
 
     @Override
-    public void successfulAuthentication(HttpServletRequest request, HttpServletResponse response,FilterChain chain, Authentication authResult) throws IOException, ServletException {
-        System.out.println("successfulAuthentification");
+    public void successfulAuthentication(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain chain,
+            Authentication authResult
+    ) throws IOException, ServletException {
         PraticienDetails user = (PraticienDetails) authResult.getPrincipal();
-        Algorithm algorithm =  Algorithm.HMAC256(DataUtil.TokenKey);
+        Algorithm algorithm = Algorithm.HMAC256(AppSecrets.jwtSecret());
 
+        Integer orgId = user.getOrganisationId();
 
-
-        String jwtAccessToken = JWT.create().withSubject(user.getUsername())
-                .withExpiresAt(new Date(System.currentTimeMillis()+60*60*1000))
+        String jwtAccessToken = JWT.create()
+                .withSubject(user.getUsername())
+                .withExpiresAt(new Date(System.currentTimeMillis() + 60L * 60L * 1000L))
                 .withIssuer(request.getRequestURL().toString())
-                .withClaim("id",user.getId())
-                .withClaim("roles",user.getAuthorities().stream().map(ga->ga.getAuthority()).collect(Collectors.toList()))
+                .withClaim("id", user.getId())
+                .withClaim("orgId", orgId)
+                .withClaim("roles", user.getAuthorities().stream()
+                        .map(ga -> ga.getAuthority())
+                        .collect(Collectors.toList()))
                 .sign(algorithm);
 
-
-        Map<String,String> idToken = new HashMap<>();
-        try {
-            idToken.put("accessToken", Crypto.cryptService(jwtAccessToken));
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        Map<String, Object> idToken = new HashMap<>();
+        idToken.put("accessToken", jwtAccessToken);
         response.setContentType("application/json");
-        new ObjectMapper().writeValue(response.getOutputStream(),idToken);
+        new ObjectMapper().writeValue(response.getOutputStream(), idToken);
     }
 
+    @Override
+    protected void unsuccessfulAuthentication(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            AuthenticationException failed
+    ) throws IOException, ServletException {
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        Map<String, String> body = new HashMap<>();
+        body.put("error", "Email ou mot de passe incorrect");
+        new ObjectMapper().writeValue(response.getOutputStream(), body);
+    }
 }
-

@@ -9,6 +9,7 @@ import org.gestion_patient.exception.ResourceNotFoundException;
 import org.gestion_patient.exception.RessourceAlreadyexistsException;
 import org.gestion_patient.mapper.PatientMapper;
 import org.gestion_patient.repository.*;
+import org.gestion_patient.service.PatientOwnershipService;
 import org.gestion_patient.service.PatientService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,6 +35,8 @@ public class PatientServiceImpl implements PatientService {
     private AntecedentClassiqueRepository antecedentClassiqueRepository;
     private AntecedentBebeRepository antecedentBebeRepository;
     private RendezvousRepository rendezvousRepository;
+    private PatientOwnershipService patientOwnershipService;
+    private SaaSServiceImpl saaSService;
 
 
     // Création d'un nouveau Patient
@@ -66,9 +69,25 @@ public class PatientServiceImpl implements PatientService {
                 personneRepository.save(personneIdNewPatient);
             }
 
-            // Genre et typePatient récupérés dans le front
+            // Genre et typePatient : lookup + création si référentiel incomplet
+            if (patientDto.getNomGenre() == null || patientDto.getNomGenre().isBlank()) {
+                throw new ResourceNotFoundException("Genre obligatoire");
+            }
+            if (patientDto.getNomTypePatient() == null || patientDto.getNomTypePatient().isBlank()) {
+                throw new ResourceNotFoundException("Type de patient obligatoire");
+            }
             Genre genre = genreRepository.findByNomGenre(patientDto.getNomGenre());
+            if (genre == null) {
+                genre = new Genre();
+                genre.setNomGenre(patientDto.getNomGenre());
+                genre = genreRepository.save(genre);
+            }
             TypePatient typePatient = typePatientRepository.findByNomTypePatient(patientDto.getNomTypePatient());
+            if (typePatient == null) {
+                typePatient = new TypePatient();
+                typePatient.setNomTypePatient(patientDto.getNomTypePatient());
+                typePatient = typePatientRepository.save(typePatient);
+            }
 
             // Lieu récupéré du front et enregistré dans la bdd si pas encore dedans
             Lieu lieu;
@@ -111,7 +130,9 @@ public class PatientServiceImpl implements PatientService {
 
             // Persistance du patient dans la base de données
             AppUser appUser = appUserRepository.findById(idAppUser).orElseThrow(() -> new ResourceNotFoundException("AppUser not found with given Id" + idAppUser));
+            saaSService.assertCanCreatePatient(appUser.getOrganisation());
             Patient patientTSave = PatientMapper.mapToPatient(patientDto, lieu, genre, profession, typePatient, medecintraitant, personneIdNewPatient, appUser);
+            patientTSave.setOrganisation(appUser.getOrganisation());
             return PatientMapper.mapToPatientDto(patientRepository.save(patientTSave));
         }
     }
@@ -138,6 +159,14 @@ public class PatientServiceImpl implements PatientService {
     @Override
     public PatientDto getById(int id) throws Exception {
         Patient patient = patientRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Patient not found with given Id" + id));
+        return PatientMapper.mapToPatientDto(patient);
+    }
+
+    @Override
+    public PatientDto getByIdForCurrentUser(int id, int currentUserId, boolean isAdmin) throws Exception {
+        Patient patient = patientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Patient not found with given Id" + id));
+        assertPatientOwnership(patient, currentUserId, isAdmin);
         return PatientMapper.mapToPatientDto(patient);
     }
 
@@ -231,6 +260,14 @@ public class PatientServiceImpl implements PatientService {
         return PatientMapper.mapToPatientDto(patientRepository.save(patientToUpdate));
     }
 
+    @Override
+    public PatientDto updatePatientForCurrentUser(int id, PatientDto updatedPatientDto, int currentUserId, boolean isAdmin) throws Exception {
+        Patient patient = patientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Patient not found"));
+        assertPatientOwnership(patient, currentUserId, isAdmin);
+        return updatePatient(id, updatedPatientDto);
+    }
+
     // Suppression d'un patient et de ses entités associées dans une transaction
     @Transactional
     @Override
@@ -250,16 +287,27 @@ public class PatientServiceImpl implements PatientService {
 
         // Dissocier le patient du praticien
         patientToDelete.setAppUser(null);
-        patientRepository.save(patientToDelete); // Sauvegarder la dissociation
+        patientRepository.save(patientToDelete);
 
         // Suppression du patient
         patientRepository.delete(patientToDelete);
-        System.out.println("patient supprimé");
 
         // Vérification si la personne associée est aussi un autre patient d'un autre praticien, sinon suppression de la personne
         List<Patient> patientList = patientRepository.findAllByIdentite(personneToDelete);
         if (patientList.isEmpty()) {
             personneRepository.delete(personneToDelete);
         }
+    }
+
+    @Override
+    public void deleteForCurrentUser(int id, int currentUserId, boolean isAdmin) {
+        Patient patient = patientRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Patient not found"));
+        assertPatientOwnership(patient, currentUserId, isAdmin);
+        delete(id);
+    }
+
+    private void assertPatientOwnership(Patient patient, int currentUserId, boolean isAdmin) {
+        patientOwnershipService.assertOwns(patient);
     }
 }

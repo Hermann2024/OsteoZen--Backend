@@ -1,0 +1,142 @@
+@keyframes saas-hero-bg {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.auth-page {
+  margin: -0.5rem calc(50% - 50vw) -1.5rem;
+  width: 100vw;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  animation: oz-fade-in 0.45s ease both;
+}
+
+.auth-page__visual {
+  position: relative;
+  overflow: hidden;
+  color: #f4fffe;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background:
+    linear-gradient(
+      160deg,
+      rgba(8, 22, 21, 0.55) 0%,
+      rgba(14, 48, 44, 0.72) 55%,
+      rgba(8, 22, 21, 0.88) 100%
+    ),
+    url("../assets/osteopath.jpg") center / cover no-repeat;
+  animation: saas-hero-bg 1.2s ease both;
+}
+
+.auth-page__brand {
+  margin: 0;
+  font-family: var(--oz-font-display);
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.35);
+  animation: oz-rise 0.7s ease both;
+}
+
+.auth-page__tagline {
+  margin: 0.85rem 0 0;
+  max-width: 28ch;
+  color: rgba(244, 255, 254, 0.78);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  animation: oz-fade-up 0.7s ease 0.1s both;
+}
+
+.auth-page__panel {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+  background: linear-gradient(180deg, #f7fbfa, #eef5f2);
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  animation: oz-rise 0.55s ease both;
+}
+
+.auth-card__logo {
+  width: 88px;
+  height: auto;
+  display: block;
+  margin: 0 auto 1rem;
+}
+
+.auth-card h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.7rem;
+}
+
+.auth-card__lead {
+  margin: 0.4rem 0 1.35rem;
+  text-align: center;
+  color: var(--oz-muted);
+}
+
+.auth-field {
+  margin-bottom: 0.95rem;
+}
+
+.auth-field label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--oz-ink-soft);
+  margin-bottom: 0.35rem;
+}
+
+.auth-field input {
+  width: 100%;
+}
+
+.auth-card__row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -0.25rem 0 1.1rem;
+  font-size: 0.9rem;
+}
+
+.auth-card__error {
+  margin-top: 0.95rem;
+  text-align: center;
+  color: var(--oz-danger);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.auth-card__footer {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  color: var(--oz-muted);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 991px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-page__visual {
+    min-height: 34vh;
+    justify-content: center;
+  }
+
+  .auth-page__brand {
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+  }
+}

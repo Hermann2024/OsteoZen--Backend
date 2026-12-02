@@ -39,12 +39,14 @@ public class Rendezvous {
     @Column(name = "nom_courrier", nullable = true)
     private String nomCourrier;
 
+    /** Honoraires de la séance en centimes (EUR). */
+    @Column(name = "montant_centimes")
+    private Integer montantCentimes;
+
+    @Column(name = "paye")
+    private Boolean paye;
+
     @ManyToOne(optional = false)
     @JoinColumn(name = "id_patient", nullable = false)
-    private  Patient patient;
-
-
-
-
-
+    private Patient patient;
 }

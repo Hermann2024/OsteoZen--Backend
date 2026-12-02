@@ -21,6 +21,8 @@ public class RendezvousDto {
     private String schemaRendezVous;
     private String nomFacture;
     private String nomCourrier;
+    private Integer montantCentimes;
+    private Boolean paye;
     private int idPatient;
 
 }

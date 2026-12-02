@@ -8,8 +8,8 @@ import org.gestion_patient.entityDto.AccouchementDto;
 import org.gestion_patient.exception.ResourceNotFoundException;
 import org.gestion_patient.mapper.AccouchementMapper;
 import org.gestion_patient.repository.AccouchementRepository;
-import org.gestion_patient.repository.PatientRepository;
 import org.gestion_patient.service.AccouchementService;
+import org.gestion_patient.service.PatientOwnershipService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -20,11 +20,11 @@ import java.util.stream.Collectors;
 
 public class AccouchementServiceImpl implements AccouchementService {
     private AccouchementRepository accouchementRepository;
-    private PatientRepository patientRepository;
+    private PatientOwnershipService patientOwnershipService;
 
     @Override
     public AccouchementDto create(AccouchementDto accouchementDto, int idPatient) {
-        Patient patient = patientRepository.findById(idPatient).orElseThrow(() -> new ResourceNotFoundException("Patient not found with given id " + idPatient));
+        Patient patient = patientOwnershipService.requireOwnedPatient(idPatient);
         Accouchement accouchementToSave = AccouchementMapper.mapToAccouchement(accouchementDto,null, patient);
         return AccouchementMapper.mapToAccouchementDto(accouchementRepository.save(accouchementToSave));
     }
@@ -33,6 +33,7 @@ public class AccouchementServiceImpl implements AccouchementService {
     @Override
     public AccouchementDto update(int id, AccouchementDto accouchementDto) {
         Accouchement accouchementToUpdate = accouchementRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Accouchement not found"));
+        patientOwnershipService.assertOwns(accouchementToUpdate.getPatient());
             if (accouchementDto.getDateAccouchement() != null) {
                 accouchementToUpdate.setDateAccouchement(accouchementDto.getDateAccouchement());
             }
@@ -92,20 +93,22 @@ public class AccouchementServiceImpl implements AccouchementService {
 
     @Override
     public List<AccouchementDto> getAllByIdPatient(int idPatient) {
+        patientOwnershipService.requireOwnedPatient(idPatient);
         List<Accouchement> accouchementList = accouchementRepository.findByPatientIdPatient(idPatient);
         return accouchementList.stream().map(AccouchementMapper::mapToAccouchementDto).toList();
     }
 
-
     @Override
     public AccouchementDto getByIdAccouchement(int id) {
         Accouchement accouchement = accouchementRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Accouchement not found"));
+        patientOwnershipService.assertOwns(accouchement.getPatient());
         return AccouchementMapper.mapToAccouchementDto(accouchement);
     }
 
     @Override
     public void deleteAccouchement(int id) {
         Accouchement accouchement = accouchementRepository.findById(id).orElseThrow(()-> new ResourceNotFoundException("Accouchement not found"));
+        patientOwnershipService.assertOwns(accouchement.getPatient());
         accouchementRepository.delete(accouchement);
     }
 

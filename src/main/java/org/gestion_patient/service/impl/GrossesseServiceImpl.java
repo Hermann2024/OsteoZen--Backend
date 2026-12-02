@@ -8,8 +8,8 @@ import org.gestion_patient.entityDto.GrossesseDto;
 import org.gestion_patient.exception.ResourceNotFoundException;
 import org.gestion_patient.mapper.GrossesseMapper;
 import org.gestion_patient.repository.GrossesseRepository;
-import org.gestion_patient.repository.PatientRepository;
 import org.gestion_patient.service.GrossesseService;
+import org.gestion_patient.service.PatientOwnershipService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,12 +18,12 @@ import java.util.List;
 @AllArgsConstructor
 public class GrossesseServiceImpl implements GrossesseService {
     private GrossesseRepository grossesseRepository;
-    private PatientRepository patientRepository;
+    private PatientOwnershipService patientOwnershipService;
 
 
     @Override
     public GrossesseDto create(GrossesseDto grossesseDto, int idPatient) {
-        Patient patient = patientRepository.findById(idPatient).orElseThrow(()->new ResourceNotFoundException("Patient with id"+idPatient+" doesn't exist"));
+        Patient patient = patientOwnershipService.requireOwnedPatient(idPatient);
         Grossesse grossesse = GrossesseMapper.mapToGrossesse(grossesseDto,patient);
         return GrossesseMapper.mapToGrossesseDto(grossesseRepository.save(grossesse));
     }
@@ -31,7 +31,7 @@ public class GrossesseServiceImpl implements GrossesseService {
     @Override
     public GrossesseDto update(int idToUpdate, GrossesseDto grossesseDto) {
         Grossesse grossesseToUpdate = grossesseRepository.findById(idToUpdate).orElseThrow(()->new ResourceNotFoundException("Grossesse doesn't exist"));
-        System.out.println(grossesseToUpdate.getDateUpdate());
+        patientOwnershipService.assertOwns(grossesseToUpdate.getPatient());
         if(grossesseDto.getDateUpdate()!=null){
             grossesseToUpdate.setDateUpdate(grossesseDto.getDateUpdate());
         }
@@ -97,6 +97,7 @@ public class GrossesseServiceImpl implements GrossesseService {
 
     @Override
     public List<GrossesseDto> getAllByidPatient(int idPatient) {
+        patientOwnershipService.requireOwnedPatient(idPatient);
         List<Grossesse> grossesses = grossesseRepository.findByPatientIdPatient(idPatient);
         return grossesses.stream().map(GrossesseMapper::mapToGrossesseDto).toList();
     }
@@ -104,12 +105,14 @@ public class GrossesseServiceImpl implements GrossesseService {
     @Override
     public GrossesseDto getById(int id) {
         Grossesse grossesse = grossesseRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Grossesse doesn't exist"));
-            return GrossesseMapper.mapToGrossesseDto(grossesse);
+        patientOwnershipService.assertOwns(grossesse.getPatient());
+        return GrossesseMapper.mapToGrossesseDto(grossesse);
     }
 
     @Override
     public void deleteGrossesse(int id){
         Grossesse grossesseToDelete = grossesseRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("Grossesse doesn't exist"));
+        patientOwnershipService.assertOwns(grossesseToDelete.getPatient());
         grossesseRepository.delete(grossesseToDelete);
     }
 

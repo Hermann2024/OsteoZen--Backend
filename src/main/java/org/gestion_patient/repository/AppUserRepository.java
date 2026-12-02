@@ -6,6 +6,9 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AppUserRepository extends JpaRepository<AppUser,Integer> {
-        AppUser findByIdentiteEmail(String email);
-        AppUser findByNumAdeli (String numAdeli);
-    }
+    AppUser findByIdentiteEmail(String email);
+    AppUser findByIdentiteEmailSearch(String emailSearch);
+    AppUser findByNumAdeli(String numAdeli);
+    long countByOrganisationIdOrganisation(int idOrganisation);
+    java.util.List<AppUser> findAllByOrganisationIsNull();
+}

@@ -1,8 +1,9 @@
 package org.gestion_patient.security;
+
 import lombok.AllArgsConstructor;
-import org.gestion_patient.entityDto.AppUserDto;
-import org.gestion_patient.exception.ResourceNotFoundException;
-import org.gestion_patient.service.AppUserService;
+import org.gestion_patient.crypto.Crypto;
+import org.gestion_patient.entity.AppUser;
+import org.gestion_patient.repository.AppUserRepository;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -17,36 +18,31 @@ import java.util.Collection;
 @AllArgsConstructor
 public class AppUserDetailService implements UserDetailsService {
 
-    private AppUserService appUserService;
-
+    private final AppUserRepository appUserRepository;
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-
         try {
-            //Charger l'utilisateur lié à cet email
-            AppUserDto appUserDto = appUserService.loadByEmail(email);
-            if (appUserDto == null) {
-                throw new ResourceNotFoundException("no appUser found with "+email);
+            AppUser appUser = appUserRepository.findByIdentiteEmailSearch(Crypto.searchToken(email));
+            if (appUser == null) {
+                throw new UsernameNotFoundException("no appUser found with " + email);
             }
-            String decryptedEmail = appUserDto.getEmail();
-            String password = appUserDto.getPassword();
-            int id = appUserDto.getIdAppUser();
-
             Collection<GrantedAuthority> authorities = new ArrayList<>();
-            authorities.add(new SimpleGrantedAuthority(appUserDto.getNomRole()));
+            authorities.add(new SimpleGrantedAuthority(appUser.getRole().getNomRole()));
+            Integer orgId = appUser.getOrganisation() != null
+                    ? appUser.getOrganisation().getIdOrganisation()
+                    : null;
             return new PraticienDetails(
-                    id,
-                    decryptedEmail,
-                    password,
+                    appUser.getIdAppUser(),
+                    orgId,
+                    Crypto.decryptService(appUser.getIdentite().getEmail()),
+                    appUser.getPassword(),
                     authorities
             );
+        } catch (UsernameNotFoundException e) {
+            throw e;
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new UsernameNotFoundException("Unable to load user", e);
         }
     }
-
-
 }
-
-

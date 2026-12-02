@@ -1,0 +1,51 @@
+# Blueprint Render — déploiement gratuit OsteoZen (front+back unifiés)
+# 1. Créer un compte sur https://render.com
+# 2. New → Blueprint → connecter ce repo
+# 3. Remplir les secrets (JWT, crypto, Stripe optionnel)
+# Note : le Postgres free expire après 30 jours (à renouveler / migrer).
+
+services:
+  - type: web
+    name: osteozen
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/saas/plans
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: DATABASE_URL
+        fromDatabase:
+          name: osteozen-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: osteozen-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: osteozen-db
+          property: password
+      - key: FRONTEND_URL
+        sync: false
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: APP_CRYPTO_KEY
+        value: ozCryptoKey16ch
+      - key: APP_CRYPTO_IV
+        value: ozCryptoIv16chr!
+      - key: DDL_AUTO
+        value: update
+      - key: JAVA_OPTS
+        value: "-XX:+UseContainerSupport -XX:MaxRAMPercentage=60.0 -Xss512k"
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+
+databases:
+  - name: osteozen-db
+    plan: free
+    databaseName: osteozen
+    user: osteozen

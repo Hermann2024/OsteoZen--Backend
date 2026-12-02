@@ -10,4 +10,5 @@ import java.util.List;
 public interface RendezvousRepository extends JpaRepository<Rendezvous,Integer> {
     List<Rendezvous> findAllByPatientIdPatient(int idPatient);
     void deleteAllByPatientIdPatient(int idPatient);
+    List<Rendezvous> findByPatient_AppUser_IdAppUser(int idAppUser);
 }

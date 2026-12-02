@@ -1,0 +1,860 @@
+.saas-landing,
+.saas-signup,
+.saas-org-page {
+  animation: oz-rise 0.55s ease both;
+}
+
+.saas-landing {
+  position: relative;
+  margin: -0.5rem calc(50% - 50vw) -1.5rem;
+  width: 100vw;
+  overflow-x: hidden;
+}
+
+.saas-landing a,
+.saas-signup a,
+.saas-org-page a,
+.saas-landing a:hover,
+.saas-signup a:hover,
+.saas-org-page a:hover {
+  text-decoration: none;
+}
+
+/* —— Hero full-bleed —— */
+.saas-hero-plane {
+  position: relative;
+  min-height: 100vh;
+  padding: 1rem clamp(1rem, 4vw, 2.75rem) 3.5rem;
+  display: flex;
+  flex-direction: column;
+  color: #f4fffe;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(8, 22, 21, 0.88) 0%,
+      rgba(14, 48, 44, 0.68) 42%,
+      rgba(10, 28, 26, 0.42) 100%
+    ),
+    url("../../assets/osteopath.jpg") center / cover no-repeat;
+  animation: saas-hero-bg 1.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.saas-hero-plane::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(8, 22, 21, 0.55));
+  pointer-events: none;
+}
+
+.saas-hero-plane > * {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes saas-hero-bg {
+  from {
+    opacity: 0;
+    transform: scale(1.07);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.saas-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.35rem 0 1.5rem;
+  animation: oz-fade-in 0.7s ease both;
+}
+
+.saas-nav__logo {
+  height: 46px;
+  width: auto;
+  filter: brightness(1.08) drop-shadow(0 6px 16px rgba(0, 0, 0, 0.25));
+}
+
+.saas-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.saas-nav__link {
+  color: rgba(244, 255, 254, 0.9);
+  font-weight: 600;
+  font-family: var(--oz-font-display);
+}
+
+.saas-nav__link:hover {
+  color: #fff;
+}
+
+.saas-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 720px;
+  padding: 2rem 0 1rem;
+  animation: oz-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+p.saas-hero__brand {
+  margin: 0 0 0.7rem;
+  font-family: var(--oz-font-display);
+  font-size: clamp(3.4rem, 10vw, 6rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: #fff;
+  text-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+  max-width: none;
+}
+
+.saas-hero h1 {
+  margin: 0 0 0.9rem;
+  font-family: var(--oz-font-body);
+  font-size: clamp(1.15rem, 2.3vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: rgba(244, 255, 254, 0.92);
+  max-width: 28ch;
+  line-height: 1.35;
+}
+
+.saas-hero__lead {
+  margin: 0;
+  color: rgba(230, 245, 243, 0.8);
+  font-size: 1.05rem;
+  max-width: 40ch;
+  line-height: 1.55;
+}
+
+.saas-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.85rem;
+}
+
+.saas-hero-plane .btn-oz-primary {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+}
+
+/* —— Practice strip —— */
+.saas-practice {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 420px;
+  background: #0e1f1e;
+  color: #eef7f4;
+}
+
+.saas-practice__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 4rem);
+  animation: oz-fade-up 0.5s ease both;
+}
+
+.saas-practice__copy h2 {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  max-width: 16ch;
+  color: #fff;
+}
+
+.saas-practice__copy p {
+  margin: 0;
+  max-width: 38ch;
+  color: rgba(238, 247, 244, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.saas-practice__visual {
+  background:
+    linear-gradient(160deg, rgba(31, 138, 126, 0.35), rgba(14, 31, 30, 0.2)),
+    url("../../assets/osteopath.jpg") 62% center / cover no-repeat;
+  animation: oz-fade-in 0.9s ease both;
+}
+
+/* —— Tarifs —— */
+.saas-plans {
+  padding: 4rem clamp(1rem, 4vw, 2.75rem) 4.5rem;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 0%, rgba(94, 181, 171, 0.14), transparent 70%),
+    linear-gradient(180deg, #eef5f2 0%, #e2ece8 100%);
+}
+
+.saas-plans h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--oz-ink);
+}
+
+.saas-plans > p {
+  margin: 0.45rem 0 0;
+  color: var(--oz-muted);
+  font-size: 1.02rem;
+}
+
+.saas-plans__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-top: 2rem;
+  max-width: 1080px;
+}
+
+.saas-plan-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--oz-border);
+  border-radius: var(--oz-radius);
+  padding: 1.4rem 1.3rem 1.45rem;
+  box-shadow: var(--oz-shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.saas-plan-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(31, 138, 126, 0.28);
+}
+
+.saas-plan-card.is-featured {
+  border-color: rgba(31, 138, 126, 0.42);
+  background: #fff;
+  box-shadow: 0 22px 46px rgba(20, 104, 95, 0.14);
+}
+
+.saas-plan-card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.saas-plan-card__price {
+  font-family: var(--oz-font-display);
+  font-size: 2.15rem;
+  font-weight: 700;
+  color: var(--oz-accent-deep);
+  margin: 0.6rem 0 0.4rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.saas-plan-card__period {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--oz-muted);
+  letter-spacing: 0;
+}
+
+.saas-plan-card__desc {
+  color: var(--oz-muted);
+  font-size: 0.95rem;
+  margin: 0 0 0.9rem;
+  min-height: 2.6em;
+}
+
+.saas-plan-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.3rem;
+  color: var(--oz-ink);
+  flex: 1;
+}
+
+.saas-plan-card li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.15rem;
+  font-size: 0.93rem;
+}
+
+.saas-plan-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--oz-accent);
+}
+
+.saas-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.5rem;
+  background: #0e1f1e;
+  color: rgba(238, 247, 244, 0.7);
+  font-family: var(--oz-font-display);
+  font-weight: 600;
+}
+
+.saas-footer__logo {
+  height: 28px;
+  width: auto;
+  opacity: 0.85;
+}
+
+/* —— Signup / Org —— */
+.saas-signup {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  margin: -0.5rem calc(50% - 50vw) -1.5rem;
+  width: 100vw;
+  background:
+    linear-gradient(160deg, rgba(14, 31, 30, 0.55), rgba(20, 104, 95, 0.35)),
+    url("../../assets/osteopath.jpg") center / cover no-repeat;
+}
+
+.saas-signup__card {
+  width: min(560px, 100%);
+  background: rgba(247, 251, 250, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--oz-radius);
+  box-shadow: 0 28px 64px rgba(8, 22, 21, 0.35);
+  padding: 1.65rem 1.7rem 1.9rem;
+  backdrop-filter: blur(12px);
+}
+
+.saas-signup__logo {
+  width: 96px;
+  display: block;
+  margin: 0 auto 0.65rem;
+}
+
+.saas-signup__card h1 {
+  text-align: center;
+  margin: 0;
+  font-size: 1.65rem;
+}
+
+.saas-signup__card > p {
+  text-align: center;
+  color: var(--oz-muted);
+  margin: 0.4rem 0 0;
+}
+
+.saas-signup__form {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1.15rem;
+}
+
+.saas-signup__footer {
+  text-align: center;
+  margin-top: 1.1rem;
+}
+
+.saas-org-page {
+  padding-top: calc(var(--oz-nav-h) + 1.25rem);
+}
+
+.saas-org-panel {
+  max-width: 1040px;
+  margin: 0 auto;
+  background: var(--oz-surface);
+  border: 1px solid var(--oz-border);
+  border-radius: var(--oz-radius);
+  box-shadow: var(--oz-shadow);
+  padding: 1.75rem 1.8rem 2rem;
+}
+
+.saas-org-panel h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
+}
+
+.saas-org-panel > p {
+  margin: 0.45rem 0 0;
+  color: var(--oz-muted);
+}
+
+.saas-org-panel h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.3rem;
+}
+
+/* —— Billing journey —— */
+.billing-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--oz-border);
+}
+
+.billing-hero__eyebrow {
+  margin: 0 0 0.35rem;
+  font-family: var(--oz-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--oz-accent-deep);
+}
+
+.billing-hero__sub {
+  margin: 0.45rem 0 0;
+  color: var(--oz-muted);
+  max-width: 42ch;
+}
+
+.billing-status {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 150px;
+  padding: 0.85rem 1rem;
+  border-radius: var(--oz-radius-sm);
+  border: 1px solid var(--oz-border);
+  background: rgba(31, 138, 126, 0.08);
+}
+
+.billing-status strong {
+  display: block;
+  font-family: var(--oz-font-display);
+  font-size: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.billing-status small {
+  color: var(--oz-muted);
+  font-weight: 600;
+}
+
+.billing-status__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--oz-accent);
+  box-shadow: 0 0 0 4px rgba(31, 138, 126, 0.18);
+  flex-shrink: 0;
+}
+
+.billing-status--past_due,
+.billing-status--canceled {
+  background: rgba(196, 92, 74, 0.08);
+  border-color: rgba(196, 92, 74, 0.28);
+}
+
+.billing-status--past_due .billing-status__dot,
+.billing-status--canceled .billing-status__dot {
+  background: var(--oz-danger);
+  box-shadow: 0 0 0 4px rgba(196, 92, 74, 0.16);
+}
+
+.billing-flash {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--oz-radius-sm);
+  border: 1px solid var(--oz-border);
+  animation: oz-fade-up 0.35s ease both;
+}
+
+.billing-flash strong {
+  display: block;
+  font-family: var(--oz-font-display);
+  margin-bottom: 0.2rem;
+}
+
+.billing-flash p {
+  margin: 0;
+  color: var(--oz-muted);
+  font-size: 0.95rem;
+}
+
+.billing-flash--success {
+  background: rgba(31, 138, 126, 0.1);
+  border-color: rgba(31, 138, 126, 0.28);
+}
+
+.billing-flash--cancel,
+.billing-flash--error {
+  background: rgba(196, 165, 116, 0.14);
+  border-color: rgba(196, 165, 116, 0.35);
+}
+
+.billing-flash--error {
+  background: rgba(196, 92, 74, 0.1);
+  border-color: rgba(196, 92, 74, 0.3);
+}
+
+.billing-flash__close {
+  border: none;
+  background: transparent;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--oz-muted);
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+
+.billing-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.85rem;
+}
+
+.billing-summary__card {
+  border: 1px solid var(--oz-border);
+  border-radius: var(--oz-radius-sm);
+  padding: 1.05rem 1.1rem;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(231, 239, 236, 0.55));
+}
+
+.billing-summary__card--pay {
+  background: linear-gradient(155deg, rgba(14, 31, 30, 0.94), rgba(20, 104, 95, 0.88));
+  border-color: transparent;
+  color: #eef7f4;
+}
+
+.billing-summary__card--pay .billing-summary__label {
+  color: rgba(238, 247, 244, 0.65);
+}
+
+.billing-summary__card--pay .billing-summary__hint {
+  color: rgba(238, 247, 244, 0.7);
+}
+
+.billing-summary__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--oz-muted);
+  margin-bottom: 0.45rem;
+}
+
+.billing-summary__value {
+  margin: 0;
+  font-family: var(--oz-font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--oz-accent-deep);
+  line-height: 1;
+}
+
+.billing-summary__card--pay .billing-summary__value {
+  color: #fff;
+}
+
+.billing-summary__value--sm {
+  font-size: 1.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.billing-summary__value small {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--oz-muted);
+  letter-spacing: 0;
+}
+
+.billing-summary__hint {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--oz-muted);
+}
+
+.billing-summary__cta {
+  width: 100%;
+}
+
+.billing-btn-ghost {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  font-family: var(--oz-font-display);
+  font-weight: 600;
+  border-radius: var(--oz-radius-sm);
+  padding: 0.55rem 0.9rem;
+}
+
+.billing-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.billing-btn-muted {
+  background: rgba(20, 52, 48, 0.08);
+  border: 1px solid var(--oz-border);
+  color: var(--oz-muted);
+  font-family: var(--oz-font-display);
+  font-weight: 600;
+  border-radius: var(--oz-radius-sm);
+  padding: 0.7rem 1.15rem;
+  cursor: default;
+}
+
+.billing-plans__head {
+  margin-bottom: 1.15rem;
+}
+
+.billing-plans__head p {
+  margin: 0;
+  color: var(--oz-muted);
+}
+
+.billing-plans__grid {
+  margin-top: 0;
+  max-width: none;
+}
+
+.billing-plan {
+  position: relative;
+}
+
+.billing-plan.is-current {
+  border-color: rgba(31, 138, 126, 0.45);
+  box-shadow: 0 16px 36px rgba(20, 104, 95, 0.12);
+}
+
+.billing-plan__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.billing-plan__top h3 {
+  margin: 0;
+}
+
+.billing-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border-radius: 8px;
+  background: rgba(20, 52, 48, 0.08);
+  color: var(--oz-ink-soft);
+  white-space: nowrap;
+}
+
+.billing-badge--accent {
+  background: rgba(31, 138, 126, 0.14);
+  color: var(--oz-accent-deep);
+}
+
+.billing-plan__meta {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.15rem;
+  color: var(--oz-ink);
+  flex: 1;
+}
+
+.billing-plan__meta li {
+  position: relative;
+  padding: 0.28rem 0 0.28rem 1.15rem;
+  font-size: 0.92rem;
+}
+
+.billing-plan__meta li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--oz-accent);
+}
+
+.billing-plan__secure {
+  margin: 0.65rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--oz-muted);
+}
+
+.billing-landing-note {
+  margin: 0.55rem 0 0 !important;
+  font-size: 0.92rem;
+  color: var(--oz-accent-deep) !important;
+  font-weight: 600;
+}
+
+.billing-plan-picker {
+  border: none;
+  margin: 0.85rem 0 0;
+  padding: 0;
+}
+
+.billing-plan-picker legend {
+  margin-bottom: 0.55rem;
+}
+
+.billing-plan-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.billing-plan-picker__option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0.8rem;
+  border: 1px solid var(--oz-border);
+  border-radius: var(--oz-radius-sm);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.billing-plan-picker__option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.billing-plan-picker__option:hover {
+  border-color: rgba(31, 138, 126, 0.35);
+}
+
+.billing-plan-picker__option.is-selected {
+  border-color: var(--oz-accent);
+  box-shadow: 0 0 0 3px rgba(31, 138, 126, 0.14);
+  transform: translateY(-1px);
+}
+
+.billing-plan-picker__name {
+  font-family: var(--oz-font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.billing-plan-picker__price {
+  font-size: 0.9rem;
+  color: var(--oz-accent-deep);
+  font-weight: 600;
+}
+
+.billing-plan-picker__pay {
+  font-size: 0.75rem;
+  color: var(--oz-muted);
+}
+
+.billing-signup-note {
+  margin: 0.75rem 0 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--oz-muted);
+}
+
+.billing-redirect {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(160deg, rgba(8, 22, 21, 0.72), rgba(14, 48, 44, 0.78));
+  backdrop-filter: blur(8px);
+  animation: oz-fade-in 0.25s ease both;
+}
+
+.billing-redirect__card {
+  width: min(380px, calc(100% - 2rem));
+  text-align: center;
+  padding: 2rem 1.6rem;
+  border-radius: var(--oz-radius);
+  background: rgba(247, 251, 250, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+  color: var(--oz-ink);
+}
+
+.billing-redirect__brand {
+  margin: 0.85rem 0 0.25rem;
+  font-family: var(--oz-font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.04em;
+}
+
+.billing-redirect__card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.billing-redirect__card > p:last-child {
+  margin: 0.45rem 0 0;
+  color: var(--oz-muted);
+  font-size: 0.92rem;
+}
+
+.billing-redirect__spinner {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px solid rgba(31, 138, 126, 0.2);
+  border-top-color: var(--oz-accent);
+  animation: billing-spin 0.8s linear infinite;
+}
+
+@keyframes billing-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .saas-plans__grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+
+  .saas-practice {
+    grid-template-columns: 1fr;
+  }
+
+  .saas-practice__visual {
+    min-height: 220px;
+  }
+
+  .billing-hero {
+    flex-direction: column;
+  }
+
+  .billing-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .billing-plan-picker__grid {
+    grid-template-columns: 1fr;
+  }
+}

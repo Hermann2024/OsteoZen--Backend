@@ -1,0 +1,82 @@
+.list-patient-page {
+  padding-top: calc(var(--oz-nav-h) + 1.25rem);
+  padding-bottom: 2rem;
+  animation: oz-fade-up 0.4s ease both;
+}
+
+.list-patient-panel {
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--oz-surface);
+  border: 1px solid var(--oz-border);
+  border-radius: var(--oz-radius);
+  box-shadow: var(--oz-shadow);
+  padding: 1.55rem 1.7rem;
+  backdrop-filter: blur(10px);
+}
+
+.list-patient-panel__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.list-patient-panel__header h1 {
+  margin: 0;
+  font-size: clamp(1.55rem, 2.4vw, 1.85rem);
+  color: var(--oz-ink);
+}
+
+.list-patient-panel__header p {
+  margin: 0.3rem 0 0;
+  color: var(--oz-muted);
+}
+
+.list-patient-search {
+  max-width: 380px;
+  margin-bottom: 1.1rem;
+}
+
+.table-oz {
+  margin-bottom: 0;
+  --bs-table-bg: transparent;
+}
+
+.table-oz thead th {
+  font-family: var(--oz-font-display);
+  font-weight: 600;
+  color: var(--oz-muted);
+  border-bottom-width: 1px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.table-oz tbody tr {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.table-oz tbody tr:hover {
+  background: rgba(31, 138, 126, 0.07);
+}
+
+.list-patient-name {
+  font-weight: 600;
+  color: var(--oz-accent-deep);
+  text-decoration: none;
+}
+
+.list-patient-name:hover,
+.table-oz tbody td:hover {
+  text-decoration: none;
+  color: var(--oz-accent);
+}
+
+@media (max-width: 700px) {
+  .list-patient-panel__header {
+    flex-direction: column;
+  }
+}

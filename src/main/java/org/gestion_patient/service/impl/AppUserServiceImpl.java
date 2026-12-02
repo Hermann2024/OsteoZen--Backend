@@ -10,6 +10,7 @@ import org.gestion_patient.exception.RessourceAlreadyexistsException;
 import org.gestion_patient.exception.UserHasPatientsException;
 import org.gestion_patient.mapper.AppUserMapper;
 import org.gestion_patient.repository.*;
+import org.gestion_patient.security.SecurityUtils;
 import org.gestion_patient.service.AppUserService;
 import org.gestion_patient.service.EmailService;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -57,7 +58,7 @@ public class AppUserServiceImpl implements AppUserService {
     @Override
     public AppUserDto create(AppUserDto appUserDto) throws Exception {
         // Vérifie si un utilisateur avec cet email existe déjà
-        AppUser appUserToSave = appUserRepository.findByIdentiteEmail(Crypto.cryptService(appUserDto.getEmail()));
+        AppUser appUserToSave = appUserRepository.findByIdentiteEmailSearch(Crypto.searchToken(appUserDto.getEmail()));
         if (appUserToSave != null) {
             throw new RessourceAlreadyexistsException("AppUser already exist with this email");
         } else {
@@ -71,6 +72,7 @@ public class AppUserServiceImpl implements AppUserService {
                 personneIdNewPraticien.setNom(Crypto.cryptService(appUserDto.getNomAppUser().toUpperCase()));
                 personneIdNewPraticien.setPrenom(Crypto.cryptService(appUserDto.getPrenomAppUser().toUpperCase()));
                 personneIdNewPraticien.setEmail(Crypto.cryptService(appUserDto.getEmail()));
+                personneIdNewPraticien.setEmailSearch(Crypto.searchToken(appUserDto.getEmail()));
                 personneIdNewPraticien.setTel(Crypto.cryptService(appUserDto.getTel()));
                 personneRepository.save(personneIdNewPraticien);
 
@@ -166,7 +168,7 @@ public class AppUserServiceImpl implements AppUserService {
     @Override
     @Transactional // Assure la gestion transactionnelle pour éviter les problèmes de LazyInitializationException
     public AppUserDto loadByEmail(String email) throws Exception {
-        AppUser appUser = appUserRepository.findByIdentiteEmail(Crypto.cryptService(email));
+        AppUser appUser = appUserRepository.findByIdentiteEmailSearch(Crypto.searchToken(email));
         if (appUser != null) {
             return AppUserMapper.mapToAppUserDto(appUser);
         } else {
@@ -177,17 +179,17 @@ public class AppUserServiceImpl implements AppUserService {
     // Met à jour le mot de passe d'un utilisateur
     @Override
     public void updatePassword(ChangePassword changePassword, int id) {
+        if (!SecurityUtils.isCurrentUser(id)) {
+            throw new ResourceNotFoundException("Accès non autorisé");
+        }
         AppUser appUser = appUserRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("AppUser not found with given id: " + id));
 
-        // Vérifie que l'ancien mot de passe correspond
         if (!passwordEncoder.matches(changePassword.getOldPassword(), appUser.getPassword())) {
             throw new ResourceNotFoundException("Mauvais mot de passe");
-        } else {
-            // Encode et met à jour le nouveau mot de passe
-            appUser.setPassword(passwordEncoder.encode(changePassword.getNewPassword()));
-            appUserRepository.save(appUser);
         }
+        appUser.setPassword(passwordEncoder.encode(changePassword.getNewPassword()));
+        appUserRepository.save(appUser);
     }
 
     @Override

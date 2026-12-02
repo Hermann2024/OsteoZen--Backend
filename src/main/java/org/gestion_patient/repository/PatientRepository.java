@@ -17,4 +17,9 @@ public interface PatientRepository extends JpaRepository<Patient,Integer> {
     List<Patient> findAllByIdentite (Personne identite);
     List<Patient> findAllByMedecinTraitant (Medecintraitant medecinTraitant);
 
+    long countByOrganisationIdOrganisation(int idOrganisation);
+
+    long countByAppUserIdAppUser(int idAppUser);
+
+    List<Patient> findAllByOrganisationIdOrganisation(int idOrganisation);
 }

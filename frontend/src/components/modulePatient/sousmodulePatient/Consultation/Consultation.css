@@ -1,0 +1,61 @@
+/* Consultation keeps BodyPainMap + detail tweaks; layout uses PatientModule (.pm) */
+
+.consultation-detail__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.consultation-detail__header h3 {
+  margin: 0;
+  font-family: var(--oz-font-display);
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  color: var(--oz-ink);
+}
+
+.consultation-templates__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.consultation-templates__row select {
+  flex: 1 1 12rem;
+  min-width: 10rem;
+}
+
+.consultation-honoraires {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-end;
+}
+
+.consultation-honoraires > div {
+  flex: 0 1 10rem;
+}
+
+.consultation-honoraires__paye {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  color: var(--oz-ink);
+  margin-bottom: 0.35rem;
+  cursor: pointer;
+}
+
+.consultation-detail__actions {
+  margin-top: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.pm__chip-group {
+  width: 100%;
+}

@@ -1,0 +1,35 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: gestion_patient_appuser
+    ports:
+      - "3306:3306"
+    volumes:
+      - osteozen_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      DB_URL: jdbc:mysql://db:3306/gestion_patient_appuser?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USERNAME: root
+      DB_PASSWORD: root
+      SERVER_PORT: 5000
+      FRONTEND_URL: http://localhost:5000
+      APP_JWT_SECRET: local-dev-jwt-secret-change-me-32b
+      APP_CRYPTO_KEY: q#4puta9!am4$fcl
+      APP_CRYPTO_IV: 1zp6@y#ect4?5krx!
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  osteozen_mysql:

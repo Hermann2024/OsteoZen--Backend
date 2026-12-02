@@ -11,7 +11,7 @@ public class AppUserMapper {
 
         return new AppUserDto(
                 appUser.getIdAppUser(),
-                appUser.getPassword(),
+                null,
                 appUser.getRole().getNomRole(),
                 appUser.getVille().getNomVille(),
                 appUser.getVille().getCodePostal(),

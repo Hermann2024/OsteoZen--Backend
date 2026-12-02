@@ -1,10 +1,9 @@
 package org.gestion_patient.security;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 
-import org.gestion_patient.Data.DataUtil;
-import org.gestion_patient.crypto.Crypto;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -24,33 +23,40 @@ import jakarta.servlet.http.HttpServletResponse;
 public class JwtAuthorizationFilter extends OncePerRequestFilter {
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
-            throws ServletException, IOException {
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
 
         String authorizationToken = request.getHeader("Authorization");
-        if(authorizationToken!=null && authorizationToken.startsWith("Bearer")) {
+        if (authorizationToken != null && authorizationToken.startsWith("Bearer ")) {
             try {
-                String jwt=authorizationToken.substring(7);
-                jwt = Crypto.decryptService(jwt);
-                Algorithm algorithm = Algorithm.HMAC256(DataUtil.TokenKey);
+                String jwt = authorizationToken.substring(7).trim();
+                Algorithm algorithm = Algorithm.HMAC256(AppSecrets.jwtSecret());
                 JWTVerifier jwtVerifier = JWT.require(algorithm).build();
                 DecodedJWT decodedJWT = jwtVerifier.verify(jwt);
                 String username = decodedJWT.getSubject();
-                String [] roles = decodedJWT.getClaim("roles").asArray(String.class);
+                Integer userId = decodedJWT.getClaim("id").asInt();
+                Integer orgId = decodedJWT.getClaim("orgId").asInt();
+                String[] roles = decodedJWT.getClaim("roles").asArray(String.class);
                 Collection<GrantedAuthority> authorities = new ArrayList<>();
-                for(String role:roles) {authorities.add(new SimpleGrantedAuthority(role));}
-                UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(username,null,authorities);
+                if (roles != null) {
+                    for (String role : roles) {
+                        authorities.add(new SimpleGrantedAuthority(role));
+                    }
+                }
+                UsernamePasswordAuthenticationToken authenticationToken =
+                        new UsernamePasswordAuthenticationToken(username, null, authorities);
+                authenticationToken.setDetails(new AuthDetails(userId, orgId));
                 SecurityContextHolder.getContext().setAuthentication(authenticationToken);
                 filterChain.doFilter(request, response);
-            }
-            catch(Exception e) {
-                response.setHeader("error-message", e.getMessage());
+            } catch (Exception e) {
+                response.setHeader("error-message", "Authentification invalide");
                 response.sendError(HttpServletResponse.SC_FORBIDDEN);
             }
-        }
-        else {
+        } else {
             filterChain.doFilter(request, response);
         }
     }
-
 }

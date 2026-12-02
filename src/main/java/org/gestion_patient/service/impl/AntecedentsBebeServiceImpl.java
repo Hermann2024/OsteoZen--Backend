@@ -7,19 +7,19 @@ import org.gestion_patient.entityDto.AntecedentsBebeDto;
 import org.gestion_patient.exception.ResourceNotFoundException;
 import org.gestion_patient.mapper.AntecedentsBebeMapper;
 import org.gestion_patient.repository.AntecedentBebeRepository;
-import org.gestion_patient.repository.PatientRepository;
 import org.gestion_patient.service.AntecedentsBebeService;
+import org.gestion_patient.service.PatientOwnershipService;
 import org.springframework.stereotype.Service;
 
 @Service
 @AllArgsConstructor
 public class AntecedentsBebeServiceImpl implements AntecedentsBebeService {
     private AntecedentBebeRepository antecedentBebeRepository;
-    private PatientRepository patientRepository;
+    private PatientOwnershipService patientOwnershipService;
 
     @Override
     public AntecedentsBebeDto create(AntecedentsBebeDto antecedentBebeDto, int idPatient) throws Exception {
-        Patient patient = patientRepository.findById(idPatient).orElseThrow(()->new ResourceNotFoundException("Patient doesn't exist"));
+        Patient patient = patientOwnershipService.requireOwnedPatient(idPatient);
         AntecedentsBebe antecedentBebe = AntecedentsBebeMapper.mapToAntecedentBebe(antecedentBebeDto,patient);
         return AntecedentsBebeMapper.mapToAntecedentssanteBebeDto(antecedentBebeRepository.save(antecedentBebe));
     }
@@ -27,6 +27,7 @@ public class AntecedentsBebeServiceImpl implements AntecedentsBebeService {
     @Override
     public AntecedentsBebeDto update(int idToUpdate, AntecedentsBebeDto antecedentBebeDtoUpdated) throws Exception {
         AntecedentsBebe antecedentBebeToUpdate = antecedentBebeRepository.findById(idToUpdate).orElseThrow(()->new ResourceNotFoundException("AntecedentBebe doesn't exist"));
+        patientOwnershipService.assertOwns(antecedentBebeToUpdate.getPatient());
             if (antecedentBebeDtoUpdated.getMaternite() != null) {
                 antecedentBebeToUpdate.setMaternite(antecedentBebeDtoUpdated.getMaternite());
             }
@@ -103,6 +104,7 @@ public class AntecedentsBebeServiceImpl implements AntecedentsBebeService {
 
     @Override
     public AntecedentsBebeDto getByIdPatient(int idPatient) throws Exception {
+        patientOwnershipService.requireOwnedPatient(idPatient);
         AntecedentsBebe antecedentBebe = antecedentBebeRepository.findByPatientIdPatient(idPatient);
         if(antecedentBebe!=null){
             return AntecedentsBebeMapper.mapToAntecedentssanteBebeDto(antecedentBebe);
@@ -113,6 +115,7 @@ public class AntecedentsBebeServiceImpl implements AntecedentsBebeService {
     @Override
     public void deleteAntecedentBebe (int id){
         AntecedentsBebe antecedentsBebeToDelete = antecedentBebeRepository.findById(id).orElseThrow(()->new ResourceNotFoundException("AnecedentBebe not found"));
+        patientOwnershipService.assertOwns(antecedentsBebeToDelete.getPatient());
         antecedentBebeRepository.delete(antecedentsBebeToDelete);
     }
 }

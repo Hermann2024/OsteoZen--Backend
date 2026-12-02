@@ -9,13 +9,12 @@ import java.util.Collection;
 
 @Data
 @AllArgsConstructor
-public class PraticienDetails  implements UserDetails {
+public class PraticienDetails implements UserDetails {
     private int id;
+    private Integer organisationId;
     private String username;
     private String password;
     private Collection<? extends GrantedAuthority> authorities;
-
-
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
