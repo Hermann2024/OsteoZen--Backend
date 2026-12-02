@@ -5,7 +5,8 @@ import org.springframework.boot.env.EnvironmentPostProcessor;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.MapPropertySource;
 
-import java.net.URI;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -27,46 +28,67 @@ public class DatasourceUrlNormalizer implements EnvironmentPostProcessor {
         if (!raw.startsWith("postgres://") && !raw.startsWith("postgresql://")) {
             return;
         }
+
         try {
-            URI uri = URI.create(raw.replace("postgres://", "postgresql://"));
-            String userInfo = uri.getUserInfo();
+            String withoutScheme = raw.replaceFirst("^postgres(?:ql)?://", "");
             String user = null;
             String password = null;
-            if (userInfo != null) {
-                String[] parts = userInfo.split(":", 2);
-                user = parts[0];
-                if (parts.length > 1) {
-                    password = parts[1];
+            String hostPortDb = withoutScheme;
+
+            int at = withoutScheme.lastIndexOf('@');
+            if (at >= 0) {
+                String userInfo = withoutScheme.substring(0, at);
+                hostPortDb = withoutScheme.substring(at + 1);
+                int colon = userInfo.indexOf(':');
+                if (colon >= 0) {
+                    user = decode(userInfo.substring(0, colon));
+                    password = decode(userInfo.substring(colon + 1));
+                } else {
+                    user = decode(userInfo);
                 }
             }
-            String host = uri.getHost();
-            int port = uri.getPort() > 0 ? uri.getPort() : 5432;
-            String path = uri.getPath() != null ? uri.getPath() : "";
-            String query = uri.getQuery();
-            if (query == null || query.isBlank()) {
-                query = "sslmode=require";
-            } else if (!query.contains("sslmode=")) {
-                query = query + "&sslmode=require";
+
+            String query = "sslmode=require";
+            int q = hostPortDb.indexOf('?');
+            if (q >= 0) {
+                String existing = hostPortDb.substring(q + 1);
+                hostPortDb = hostPortDb.substring(0, q);
+                query = existing.contains("sslmode=") ? existing : existing + "&sslmode=require";
             }
-            String jdbc = "jdbc:postgresql://" + host + ":" + port + path + "?" + query;
+
+            String host = hostPortDb;
+            String path = "/";
+            int slash = hostPortDb.indexOf('/');
+            if (slash >= 0) {
+                host = hostPortDb.substring(0, slash);
+                path = hostPortDb.substring(slash);
+            }
+
+            if (!host.contains(":")) {
+                host = host + ":5432";
+            }
+
+            String jdbc = "jdbc:postgresql://" + host + path + "?" + query;
 
             Map<String, Object> props = new HashMap<>();
             props.put("spring.datasource.url", jdbc);
             props.put("DB_URL", jdbc);
-            if (user != null && environment.getProperty("DB_USERNAME") == null
-                    && environment.getProperty("spring.datasource.username") == null) {
+            if (user != null) {
                 props.put("spring.datasource.username", user);
                 props.put("DB_USERNAME", user);
             }
-            if (password != null && environment.getProperty("DB_PASSWORD") == null
-                    && environment.getProperty("spring.datasource.password") == null) {
+            if (password != null) {
                 props.put("spring.datasource.password", password);
                 props.put("DB_PASSWORD", password);
             }
             environment.getPropertySources().addFirst(new MapPropertySource("normalizedDatasource", props));
-        } catch (Exception ignored) {
-            // laisse Spring échouer avec l'URL d'origine si parsing impossible
+        } catch (Exception e) {
+            System.err.println("DatasourceUrlNormalizer failed: " + e.getMessage());
         }
+    }
+
+    private static String decode(String value) {
+        return URLDecoder.decode(value, StandardCharsets.UTF_8);
     }
 
     private static String firstNonBlank(String... values) {

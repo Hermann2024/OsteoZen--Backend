@@ -17,6 +17,10 @@ services:
         fromDatabase:
           name: osteozen-db
           property: connectionString
+      - key: DB_URL
+        fromDatabase:
+          name: osteozen-db
+          property: connectionString
       - key: DB_USERNAME
         fromDatabase:
           name: osteozen-db
@@ -26,7 +30,7 @@ services:
           name: osteozen-db
           property: password
       - key: FRONTEND_URL
-        sync: false
+        value: https://osteozen.onrender.com
       - key: APP_JWT_SECRET
         generateValue: true
       - key: APP_CRYPTO_KEY
@@ -38,11 +42,11 @@ services:
       - key: JAVA_OPTS
         value: "-XX:+UseContainerSupport -XX:MaxRAMPercentage=60.0 -Xss512k"
       - key: STRIPE_SECRET_KEY
-        sync: false
+        value: ""
       - key: STRIPE_PUBLISHABLE_KEY
-        sync: false
+        value: ""
       - key: STRIPE_WEBHOOK_SECRET
-        sync: false
+        value: ""
 
 databases:
   - name: osteozen-db
