@@ -6,7 +6,7 @@ COPY pom.xml .
 COPY src ./src
 COPY frontend ./frontend
 
-RUN mvn -B -DskipTests package
+RUN mvn -B -Dmaven.test.skip=true package
 
 FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
